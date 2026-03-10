@@ -1,0 +1,74 @@
+body{
+    text-align:center;
+    font-family:Courier New;
+    background:#0f380f;
+    color:#9bbc0f;
+}
+
+canvas{
+    background:#1a3d1a;
+    border:8px solid #9bbc0f;
+    box-shadow:0 0 30px #9bbc0f;
+    margin-top:20px;
+}
+button{
+    padding:10px 20px;
+    margin:10px;
+    font-size:16px;
+    background:#9bbc0f;
+    border:none;
+    cursor:pointer;
+}
+
+/* ---------------- Game Container ---------------- */
+#gameContainer {
+    text-align: center;
+    background: linear-gradient(to bottom, #222, #444); /* Dark gradient */
+    padding: 20px;
+    border-radius: 15px;
+    display: inline-block;
+    box-shadow: 0 0 20px #0f0; /* Neon glow effect */
+}
+
+/* ---------------- Personal Message ---------------- */
+#personalMessage {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    color: #ffcc00;
+    text-shadow: 2px 2px #000; /* Cool shadow */
+    margin-bottom: 10px;
+}
+
+/* ---------------- Canvas ---------------- */
+#gameCanvas {
+    background-color: #1a1a1a; /* Dark canvas so snake & apple pop */
+    border: 4px solid #0f0;     /* Neon border */
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto 10px; /* Center canvas & add spacing */
+}
+
+/* ---------------- Scoreboard ---------------- */
+#scoreboard {
+    font-family: 'Arial Black', sans-serif;
+    color: #fff;
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+/* ---------------- Buttons ---------------- */
+button {
+    background-color: #0f0;
+    color: #000;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+    margin: 5px;
+    transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background-color: #ff0;
+}
