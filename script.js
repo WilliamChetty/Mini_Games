@@ -132,7 +132,8 @@ function move(){
         if(food.type === "rainbow") points = 3;
 
         score += points;
-        scoreDisplay.innerText = score;
+scoreDisplay.innerText = score;
+updateBackground(); // background reacts to score
 
         scorePopups.push({
             x: food.x,
@@ -387,4 +388,71 @@ function drawParticles(){
 
         if(p.life<=0) particles.splice(index,1);
     });
+}
+
+// ================= BACKGROUND SYSTEM =================
+
+const background = document.getElementById("background");
+
+let particlesStarted = false;
+let cloudsStarted = false;
+let extraParticlesStarted = false;
+
+// -------- Cloud Spawner --------
+function spawnCloud(){
+
+    const cloud = document.createElement("div");
+    cloud.classList.add("cloud");
+
+    cloud.style.top = Math.random()*window.innerHeight + "px";
+    cloud.style.animationDuration = (40 + Math.random()*40) + "s";
+
+    background.appendChild(cloud);
+
+    setTimeout(()=>{ cloud.remove(); },80000);
+}
+
+// -------- Floating Particle Spawner --------
+function spawnParticle(){
+
+    const p = document.createElement("div");
+    p.classList.add("bgParticle");
+
+    p.style.left = Math.random()*window.innerWidth + "px";
+    p.style.animationDuration = (6 + Math.random()*6) + "s";
+
+    background.appendChild(p);
+
+    setTimeout(()=>{ p.remove(); },12000);
+}
+
+// -------- Background Evolution --------
+function updateBackground(){
+
+    // Score 10 → glowing particles
+    if(score >= 10 && !particlesStarted){
+
+        particlesStarted = true;
+        setInterval(spawnParticle,500);
+    }
+
+    // Score 25 → clouds appear
+    if(score >= 25 && !cloudsStarted){
+
+        cloudsStarted = true;
+        setInterval(spawnCloud,8000);
+    }
+
+    // Score 50 → night mode
+    if(score >= 50){
+
+        document.body.classList.add("night");
+    }
+
+    // Score 75 → more particles
+    if(score >= 75 && !extraParticlesStarted){
+
+        extraParticlesStarted = true;
+        setInterval(spawnParticle,250);
+    }
 }
